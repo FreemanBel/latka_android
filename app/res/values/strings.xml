@@ -7,7 +7,7 @@
 
     <string name="about_title">Latka for AnySoftKeyboard</string>
     <string name="about_description">Belarusian Latin (Łacinka) keyboard layout for AnySoftKeyboard.</string>
-    <string name="about_usage">Tap a key for the Latka letter. Long-press it for the Latin or diacritic variant: q w e j x on ĭ ŭ ē ā č, ś š on s, ź ž on z, ū on u, ō on o, ğ on g, ĺ on l, ć on c, ń on n, č on v, and the apostrophe - on ʹ.</string>
+    <string name="about_usage">Tap a key for the Latka letter. Long-press it for the Latin or diacritic variant: q w e j x on ĭ ŭ ē ā č, ś on s, ź ž on z, ū on u, ō on o, ğ on g, ĺ on l, ć on c, ń on n, č on v, and the apostrophe - on š.</string>
     <string name="about_version">Version %1$s</string>
 
     <string name="action_open_ask">Open AnySoftKeyboard</string>

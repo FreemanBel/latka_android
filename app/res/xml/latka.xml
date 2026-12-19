@@ -10,14 +10,14 @@
   Mobile-only moves, because a phone has no AltGr and no [ ; ' keys in the
   letter area:
 
-    š  long-press S   (XKB: AltGr+[)
+    š  own key        (XKB: AltGr+[)
     ž  long-press Z   (XKB: AltGr+;)
-    ʹ  own key        (XKB: AltGr+')
-    -  long-press ʹ   (the Latka apostrophe)
+    -  long-press š   (the Latka apostrophe)
+
+  ʹ (U+02B9, Cyrillic ь) is left out of the mobile layout.
 
   AnySoftKeyboard derives the uppercase form with Character.toUpperCase, for
   both the base key and its popup keys, so only lowercase codes are listed.
-  U+02B9 (ʹ) has no uppercase mapping and stays itself.
 -->
 <Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
     android:keyWidth="10%p">
@@ -36,10 +36,10 @@
         <Key android:codes="p" android:keyEdgeFlags="right" />
     </Row>
 
-    <!-- Row 2: a s d f g h ā k l ʹ -->
+    <!-- Row 2: a s d f g h ā k l š -->
     <Row>
         <Key android:codes="a" android:keyEdgeFlags="left" />
-        <Key android:codes="s" android:popupCharacters="śš" />
+        <Key android:codes="s" android:popupCharacters="ś" />
         <Key android:codes="d" />
         <Key android:codes="f" />
         <Key android:codes="g" android:popupCharacters="ğ" />
@@ -47,7 +47,7 @@
         <Key android:codes="ā" android:popupCharacters="j" />
         <Key android:codes="k" />
         <Key android:codes="l" android:popupCharacters="ĺ" />
-        <Key android:codes="ʹ" android:popupCharacters="-" android:keyEdgeFlags="right" />
+        <Key android:codes="š" android:popupCharacters="-" android:keyEdgeFlags="right" />
     </Row>
 
     <!-- Row 3: Shift z č c v b n m Backspace -->

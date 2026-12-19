@@ -4,9 +4,9 @@ A **Belarusian (Latka)** keyboard layout for
 [AnySoftKeyboard](https://anysoftkeyboard.github.io/) on Android.
 
 It is the mobile port of [Latka XKB](https://github.com/FreemanBel/latka_linux):
-the same transliteration table, the same Latin letters, the same soft sign.
-Tap a key for the Latka letter, long-press it for the Latin or diacritic
-variant.
+the same transliteration table and the same Latin letters. Tap a key for the
+Latka letter, long-press it for the Latin or diacritic variant. The soft sign
+`ʹ` is left out of the mobile layout.
 
 This is a **language pack**, not a standalone keyboard: install
 AnySoftKeyboard first.
@@ -55,7 +55,8 @@ as in the Linux layout.
 
 - `г → G`, `ґ → Ğ`, `х → H`, `й → Ĭ` differ from official Łacinka.
 - `е`, `ё`, `ю`, `я` are always the single letters `Ē`, `Ō`, `Ū`, `Ā`.
-- `ь` is U+02B9 MODIFIER LETTER PRIME (`ʹ`), not an apostrophe.
+- `ь` is U+02B9 MODIFIER LETTER PRIME (`ʹ`), not an apostrophe. This mobile
+  layout leaves `ʹ` out (it is only on the Linux layout).
 - The Cyrillic apostrophe (`’`) is written as `-`.
 
 ## Keyboard layout
@@ -71,11 +72,11 @@ Shift gives the capital letter, including on long-press popups.
 | r t y i p a d f h k b m | the same letter | — |
 | u | u (у) | ū (ю) |
 | o | o (о) | ō (ё) |
-| s | s (с) | ś (сь), š (ш) |
+| s | s (с) | ś (сь) |
 | g | g (г) | ğ (ґ) |
 | ā | ā (я) | j |
 | l | l (л) | ĺ (ль) |
-| ʹ | ʹ (ь) | - (’) |
+| š | š (ш) | - (’) |
 | z | z (з) | ź (зь), ž (ж) |
 | č | č (ч) | x |
 | c | c (ц) | ć (ць) |
@@ -85,18 +86,18 @@ Shift gives the capital letter, including on long-press popups.
 Rows:
 
     ĭ ŭ ē r t y u i o p
-    a s d f g h j k l ʹ
+    a s d f g h j k l š
     Shift z č c v b n m Backspace
 
 ### Differences from the XKB layout
 
-A phone has no AltGr and no `[`, `;`, `'` keys in the letter area, so three
-things moved:
+A phone has no AltGr and no `[`, `;`, `'` keys in the letter area, so:
 
-- `š` is long-press **S** (XKB: `AltGr+[`);
+- `š` has its own key at the right edge of row 2 (XKB: `AltGr+[`); **S**
+  long-press gives only `ś`;
 - `ž` is long-press **Z** (XKB: `AltGr+;`);
-- `ʹ` has its own key (XKB: `AltGr+'`), and the apostrophe `-` is long-press
-  on it.
+- the apostrophe `-` is long-press **Š**;
+- `ʹ` (Cyrillic `ь`) is not on this mobile layout.
 
 `č` is still duplicated: tap **X** and long-press **V** (XKB also has
 `AltGr+]`). `ł` is not used: this Latka variant writes `л` as plain `l`.

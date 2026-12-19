@@ -3,7 +3,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from latka_table import BACKSPACE, DUPLICATES, LATKA, POPUPS, ROWS, SHIFT
+from latka_table import BACKSPACE, DUPLICATES, LATKA, NOT_ON_KEYBOARD, POPUPS, ROWS, SHIFT
 
 ROOT = Path(__file__).resolve().parent.parent
 ANDROID = "{http://schemas.android.com/apk/res/android}"
@@ -83,7 +83,7 @@ class LayoutTest(unittest.TestCase):
         # capital with Character.toUpperCase (see the next test).
         where = produced()
         for cyrillic, latka in LATKA.items():
-            if not latka.isalpha():
+            if not latka.isalpha() or cyrillic in NOT_ON_KEYBOARD:
                 continue
             self.assertIn(latka, where, f"{cyrillic} -> {latka!r} (U+{ord(latka):04X})")
 
@@ -109,20 +109,31 @@ class LayoutTest(unittest.TestCase):
         # Č: X (tap) and V (long-press).
         self.assertEqual({position[0] for position in where["č"]}, {2})
 
-    def test_soft_sign_is_u02b9(self):
-        self.assertIn("\u02b9", produced())
-        self.assertEqual("\u02b9".upper(), "\u02b9")
-        self.assertEqual(POPUPS["\u02b9"], "-")
+    def test_soft_sign_is_not_on_the_keyboard(self):
+        self.assertEqual(NOT_ON_KEYBOARD, {"ь"})
+        self.assertNotIn("\u02b9", produced())
+        self.assertNotIn("\u02b9", POPUPS)
 
     def test_no_stray_letters(self):
         where = produced()
-        expected = {latka for latka in LATKA.values() if latka.isalpha()}
+        expected = {
+            latka
+            for cyrillic, latka in LATKA.items()
+            if latka.isalpha() and cyrillic not in NOT_ON_KEYBOARD
+        }
         expected |= {"q", "w", "e", "j", "x"}  # Latin fallbacks on long-press
         self.assertEqual({char for char in where if char.isalpha()}, expected)
         self.assertNotIn("ł", where)  # the custom Latka uses plain l for л
 
-    def test_apostrophe_is_reachable_on_the_soft_sign_key(self):
-        self.assertIn("-", produced())
+    def test_s_caron_has_its_own_key(self):
+        where = produced()
+        self.assertEqual(where["š"], [(1, 9)])
+        self.assertEqual(where["ś"], [(1, 1)])
+
+    def test_apostrophe_is_reachable_on_the_s_caron_key(self):
+        where = produced()
+        self.assertEqual(where["-"], [(1, 9)])
+        self.assertEqual(POPUPS["š"], "-")
 
     def test_all_codes_are_lower_case(self):
         for char in produced():

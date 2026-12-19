@@ -15,29 +15,33 @@ LATKA = {
     'ш': 'š', 'ы': 'y', 'ь': '\u02b9', 'э': 'e', 'ю': 'ū', 'я': 'ā', "'": '-',
 }
 
+# The mobile layout leaves out ʹ (U+02B9, Cyrillic ь).
+NOT_ON_KEYBOARD = {'ь'}
+
 SHIFT = 'SHIFT'
 BACKSPACE = 'BACKSPACE'
 
 # Tap codes, row by row. SHIFT and BACKSPACE are functional keys, not letters.
 ROWS = [
     ['ĭ', 'ŭ', 'ē', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
-    ['a', 's', 'd', 'f', 'g', 'h', 'ā', 'k', 'l', '\u02b9'],
+    ['a', 's', 'd', 'f', 'g', 'h', 'ā', 'k', 'l', 'š'],
     [SHIFT, 'z', 'č', 'c', 'v', 'b', 'n', 'm', BACKSPACE],
 ]
 
 # Long-press characters by tap code. This is the XKB AltGr level, with the
-# mobile-only moves š (S), ž (Z), ʹ (own key) and the apostrophe (ʹ key).
+# mobile-only moves: š on its own key (no longer a popup on S), ž on Z, and
+# the apostrophe - on long-press š.
 POPUPS = {
     'ĭ': 'q',
     'ŭ': 'w',
     'ē': 'e',
     'u': 'ū',
     'o': 'ō',
-    's': 'śš',
+    's': 'ś',
     'g': 'ğ',
     'ā': 'j',
     'l': 'ĺ',
-    '\u02b9': '-',
+    'š': '-',
     'z': 'źž',
     'č': 'x',
     'c': 'ć',

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Keyboard list for AnySoftKeyboard. The "id" is a stable UUID: it is the
+  preference key under which AnySoftKeyboard remembers the enabled state, so
+  never change it.
+
+  "supportsGestureTyping" is read by name from this file; there is no
+  dictionary in this pack, so gesture typing is switched off.
+-->
+<Keyboards>
+    <Keyboard
+        index="1"
+        nameResId="@string/latka_keyboard_name"
+        description="@string/latka_keyboard_description"
+        layoutResId="@xml/latka"
+        iconResId="@drawable/ic_status_latka"
+        supportsGestureTyping="false"
+        id="1b8b8b37-25dd-4a87-a77f-337b2f109a40" />
+</Keyboards>

@@ -1,0 +1,18 @@
+# Build artifacts (published in GitHub Releases, never committed)
+build/
+dist/
+*.apk
+*.sha256
+*.jks
+*.keystore
+keystore.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors and virtual environments
+.venv/
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Language pack for AnySoftKeyboard.
+
+  AnySoftKeyboard discovers packs by querying for the KEYBOARD action below and
+  reading the "keyboards" meta-data. The receiver never receives a broadcast;
+  the class only has to exist.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.freemanbel.latka.ask">
+
+    <queries>
+        <!-- Android 11+ package visibility: needed to open AnySoftKeyboard. -->
+        <package android:name="com.menny.android.anysoftkeyboard" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.DarkActionBar">
+
+        <receiver
+            android:name=".LatkaPackReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.menny.android.anysoftkeyboard.KEYBOARD" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.ALTERNATIVE" />
+                <category android:name="android.intent.category.SELECTED_ALTERNATIVE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="com.menny.android.anysoftkeyboard.keyboards"
+                android:resource="@xml/latka_keyboards" />
+        </receiver>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- Launcher entry is an alias so the icon can be hidden from the app. -->
+        <activity-alias
+            android:name=".LauncherAlias"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

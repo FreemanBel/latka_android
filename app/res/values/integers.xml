@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      AnySoftKeyboard add-on API version. 10 is the version shipped by the
+      current AnySoftKeyboard; packs built against it keep working through
+      AnySoftKeyboard's backward-compatibility paths.
+    -->
+    <integer name="anysoftkeyboard_api_version_code">10</integer>
+</resources>

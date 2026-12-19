@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Latka keyboard for AnySoftKeyboard.
+
+  This is the mobile port of the XKB layout in latka_linux:
+
+    tap        = XKB level 1 (the Latka letter)
+    long-press = XKB level 3, AltGr (the Latin or diacritic variant)
+
+  Mobile-only moves, because a phone has no AltGr and no [ ; ' keys in the
+  letter area:
+
+    š  long-press S   (XKB: AltGr+[)
+    ž  long-press Z   (XKB: AltGr+;)
+    ʹ  own key        (XKB: AltGr+')
+    -  long-press ʹ   (the Latka apostrophe)
+
+  AnySoftKeyboard derives the uppercase form with Character.toUpperCase, for
+  both the base key and its popup keys, so only lowercase codes are listed.
+  U+02B9 (ʹ) has no uppercase mapping and stays itself.
+-->
+<Keyboard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:keyWidth="10%p">
+
+    <!-- Row 1: ĭ ŭ ē r t y u i o p -->
+    <Row>
+        <Key android:codes="ĭ" android:popupCharacters="q" android:keyEdgeFlags="left" />
+        <Key android:codes="ŭ" android:popupCharacters="w" />
+        <Key android:codes="ē" android:popupCharacters="e" />
+        <Key android:codes="r" />
+        <Key android:codes="t" />
+        <Key android:codes="y" />
+        <Key android:codes="u" android:popupCharacters="ū" />
+        <Key android:codes="i" />
+        <Key android:codes="o" android:popupCharacters="ō" />
+        <Key android:codes="p" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Row 2: a s d f g h ā k l ʹ -->
+    <Row>
+        <Key android:codes="a" android:keyEdgeFlags="left" />
+        <Key android:codes="s" android:popupCharacters="śš" />
+        <Key android:codes="d" />
+        <Key android:codes="f" />
+        <Key android:codes="g" android:popupCharacters="ğ" />
+        <Key android:codes="h" />
+        <Key android:codes="ā" android:popupCharacters="j" />
+        <Key android:codes="k" />
+        <Key android:codes="l" android:popupCharacters="ĺ" />
+        <Key android:codes="ʹ" android:popupCharacters="-" android:keyEdgeFlags="right" />
+    </Row>
+
+    <!-- Row 3: Shift z č c v b n m Backspace -->
+    <Row>
+        <Key android:codes="-1" android:keyWidth="15%p" android:isModifier="true"
+            android:isSticky="true" android:keyEdgeFlags="left" />
+        <Key android:codes="z" android:popupCharacters="źž" />
+        <Key android:codes="č" android:popupCharacters="x" />
+        <Key android:codes="c" android:popupCharacters="ć" />
+        <Key android:codes="v" android:popupCharacters="č" />
+        <Key android:codes="b" />
+        <Key android:codes="n" android:popupCharacters="ń" />
+        <Key android:codes="m" />
+        <Key android:codes="-5" android:keyWidth="15%p" android:isRepeatable="true"
+            android:keyEdgeFlags="right" />
+    </Row>
+</Keyboard>
